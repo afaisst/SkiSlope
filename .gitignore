@@ -1,0 +1,27 @@
+# SkiSlope: only the files needed to run the game (index.html, *.js, lib/)
+# and the README with its screenshots (docs/) are tracked.
+
+# Ignore everything at the top level...
+/*
+
+# ...except these
+!/.gitignore
+!/README.md
+!/LICENSE
+!/index.html
+!/racer.js
+!/arena.js
+!/lib/
+!/docs/
+
+# Inside lib/ keep only the three.js build the game loads
+/lib/*
+!/lib/three.min.js
+
+# OS / editor clutter anywhere
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.vscode/
+.idea/
