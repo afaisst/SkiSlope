@@ -179,7 +179,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 
 const CFG = {
   length: 1100,        // m from start to finish (~1 minute run)
-  runout: 160,         // m after finish
+  runout: 90,          // m of terrain after the finish (banner wall ~60 m past the line)
   trailW: 34,          // groomed trail width
   g: 9.81,
   sunElev: 30 * Math.PI / 180,
@@ -3053,6 +3053,11 @@ const Game = {
         else if (r === 'hold') { StartGate.constrain(Skier); continue; }
       }
       Skier.step(h, inp); Skier.slideSkis(h); StartGate.constrain(Skier);
+      if (this.state === 'finished' && !Skier.air && Skier.z > Course.L && Arena.fence) {
+        // short run-out: brake hard enough to stop before the banner wall
+        const S = Skier, v = Math.hypot(S.vx, S.vz), d = Math.max(2, Arena.fence.zStop - 12 - S.z), a = v * v / (2 * d);
+        if (a > 0 && v > 0.1) { const k = Math.max(0, 1 - a * h / v); S.vx *= k; S.vz *= k; }
+      }
       if (this.state === 'running' && !this.clockOn && StartGate.local(Skier).z > StartGate.WAND) this.clockOn = true;   // the clock starts as the boots open the wand
       if (this.state === 'running' && this.clockOn && !Skier.fallen) { this.time += h; if (this.time > 2.5 && !$('lights').hidden) StartGate.hud(-1); }
       this.checkSplits();

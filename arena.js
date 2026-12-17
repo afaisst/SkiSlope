@@ -61,7 +61,7 @@ return {
     const start = this.group('start', -10);
     side(-32, 26, W / 2 + 1.2, 2, 1.4, start);
     // --- finish: banner wall round the run-out, stands behind it
-    const L = C.L, zEnd = L + 140, fin = this.group('finish', L + 20);
+    const L = C.L, zEnd = L + 60, fin = this.group('finish', L + 20);
     side(L - 45, zEnd, W / 2 + 1.2, 3, 1.25, fin);
     this.finishArc(zEnd, W / 2 + 1.2, fin);
     this.fence = { z0: L - 45, z1: zEnd, u: W / 2 + 0.7, zStop: zEnd + W / 2 - 1 };
